@@ -62,6 +62,7 @@ Isso protege a autoria original e mantém o portal como uma **curadoria**, não 
 | [`03-fontes.md`](03-fontes.md) | Lista de **fontes** com links, feeds RSS e categoria sugerida. |
 | [`04-guia-wordpress.md`](04-guia-wordpress.md) | **Guia de implantação** no WordPress (plugins, RSS Import, fila de aprovação, distribuição). |
 | [`05-roadmap.md`](05-roadmap.md) | Próximos passos e a evolução para **agência colaborativa de notícias**. |
+| [`06-estrutura.md`](06-estrutura.md) | **Arquitetura de informação do site**: mapa do site, menu, zonas, anatomia do item e saída de distribuição. |
 
 ---
 
@@ -71,4 +72,5 @@ Isso protege a autoria original e mantém o portal como uma **curadoria**, não 
 - [Ministério da Cultura (MinC)](https://www.gov.br/cultura)
 
 ## Histórico
+- 2026-12-28 — Adicionada a **arquitetura de informação do site** (`06-estrutura.md`).
 - 2026-12-27 — Versão inicial da arquitetura e do guia de WordPress.
