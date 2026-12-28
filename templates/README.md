@@ -13,6 +13,8 @@ Servem como **referência de design** e como base para o tema do WordPress
 | `home.html` | Home (5 zonas) | § 3 | `front-page.php` |
 | `secao.html` | Arquivo de categoria (filtro + lista) | § 5 | `archive.php` / `category.php` |
 | `item.html` | Item republicado (anatomia completa) | § 4 | `single.php` |
+| `fontes.html` | Fontes monitoradas + feeds + ética | `03-fontes.md` | `page-fontes.php` |
+| `participar.html` | Envio de item + "como republicar" + contato | `05-roadmap.md` § 2 | `page-participar.php` |
 | `style.css` | Estilo compartilhado | — | `style.css` do tema |
 
 ## Como visualizar

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Participar — Comunica Cultura Viva</title>
+  <meta name="description"
+    content="Como participar do Comunica Cultura Viva: enviar itens, regras de republicação ética e contato.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="cabecalho-dentro">
+      <a class="logo" href="home.html">
+        Comunica&nbsp;<span style="color:var(--cor-destaque)">Cultura Viva</span>
+        <small>em rede</small>
+      </a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="home.html">Início</a></li>
+          <li>
+            <a href="#cultura-viva" aria-haspopup="true">Cultura Viva ▾</a>
+            <ul class="submenu" aria-label="Cultura Viva">
+              <li><a href="secao.html?cat=cultura-viva/pontos">Pontos de Cultura</a></li>
+              <li><a href="secao.html?cat=cultura-viva/pontoes">Pontões de Cultura</a></li>
+              <li><a href="secao.html?cat=cultura-viva/teias">Teias / Encontros</a></li>
+            </ul>
+          </li>
+          <li><a href="secao.html?cat=editais">Editais</a></li>
+          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
+          <li>
+            <a href="#mais" aria-haspopup="true">Mais ▾</a>
+            <ul class="submenu" aria-label="Mais categorias">
+              <li><a href="secao.html?cat=politicas">Políticas culturais</a></li>
+              <li><a href="secao.html?cat=meio-ambiente">Meio ambiente</a></li>
+              <li><a href="secao.html?cat=turismo">Turismo e cultura</a></li>
+              <li><a href="secao.html?cat=cultura-digital">Cultura Digital</a></li>
+              <li><a href="secao.html?cat=centro-oeste">Goiás e Centro-Oeste</a></li>
+            </ul>
+          </li>
+          <li><a href="fontes.html">Fontes</a></li>
+          <li><a href="participar.html" aria-current="page">Participar</a></li>
+        </ul>
+      </nav>
+      <form class="busca" action="secao.html" method="get" role="search">
+        <label for="q" style="display:none">Buscar</label>
+        <input id="q" name="q" type="search" placeholder="Buscar (termo, fonte, data)">
+      </form>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <nav class="pao" aria-label="Você está em">
+      <a href="home.html">Início</a> › <strong>Participar</strong>
+    </nav>
+
+    <article class="item">
+      <div class="secao-cab" style="max-width:760px">
+        <h1>Participar</h1>
+        <p>
+          O Comunica Cultura Viva é uma <strong>curadoria compartilhada</strong> da Rede
+          Cultura Viva. Pontos, Pontões e a própria rede podem <strong>enviar itens</strong> —
+          a curadoria vira de todos, não só do portal.
+        </p>
+      </div>
+
+      <!-- O que é -->
+      <h2>O que é</h2>
+      <p>
+        Central de comunicação que <strong>republica, organiza e distribui</strong> notícias,
+        editais, políticas públicas e oportunidades da cultura brasileira. Não é espelho:
+        é <strong>curadoria</strong> — cada item carrega crédito e link para a original.
+      </p>
+
+      <!-- Como republicar (âncora #republicar) -->
+      <h2 id="republicar">Como republicar</h2>
+      <aside class="nota">
+        <strong>Republicar ≠ copiar.</strong> Todo item traz, no mínimo:
+      </aside>
+      <ol style="margin:.4rem 0 0;padding-left:1.2rem">
+        <li><strong>Título</strong> original.</li>
+        <li><strong>Resumo</strong> (o *summary* — <em>não</em> o texto integral).</li>
+        <li><strong>Crédito</strong> da fonte e, quando houver, do autor.</li>
+        <li><strong>Link para a original</strong> + <strong>data de acesso</strong>.</li>
+      </ol>
+      <p style="color:var(--cor-suave);font-size:.9rem">
+        Respeite os direitos autorais de cada fonte. Conteúdo livre/aberto
+        (Creative Commons, domínio público) pode ser reutilizado com mais liberdade.
+      </p>
+
+      <!-- Enviar item (Fase 2 do roadmap) -->
+      <h2 id="enviar">Enviar um item</h2>
+      <p>
+        É um Ponto, Pontão ou integrante da rede? Sugira uma notícia, edital ou
+        experiência. Um <strong>editor revisa</strong> antes de publicar (fila de aprovação).
+      </p>
+
+      <form class="form" action="#" method="post">
+        <div class="linha">
+          <label>Nome do Ponto / Pontão / rede
+            <input type="text" name="ponto" required>
+          </label>
+          <label>Seu contato (e-mail)
+            <input type="email" name="contato" required>
+          </label>
+        </div>
+
+        <label>Título do item
+          <input type="text" name="titulo" required>
+        </label>
+
+        <label>Resumo
+          <textarea name="resumo" rows="4" required></textarea>
+          <span class="ajuda">Um parágrafo. Não cole o texto integral da publicação.</span>
+        </label>
+
+        <div class="linha">
+          <label>Fonte (crédito)
+            <input type="text" name="fonte" placeholder="ex.: MinC · Agência Brasil" required>
+          </label>
+          <label>Link para a original
+            <input type="url" name="fonte_url" placeholder="https://…" required>
+          </label>
+        </div>
+
+        <div class="linha">
+          <label>Categoria principal
+            <select name="categoria">
+              <option value="">Selecione…</option>
+              <option>Cultura Viva</option>
+              <option>Editais e oportunidades</option>
+              <option>Audiovisual</option>
+              <option>Políticas culturais</option>
+              <option>Meio ambiente</option>
+              <option>Turismo e cultura</option>
+              <option>Cultura Digital</option>
+              <option>Goiás e Centro-Oeste</option>
+            </select>
+          </label>
+          <label>Data-limite (se for edital)
+            <input type="date" name="data_limite">
+            <span class="ajuda">Deixe em branco se não houver prazo.</span>
+          </label>
+        </div>
+
+        <label>Imagem de destaque (URL, opcional)
+          <input type="url" name="imagem" placeholder="https://…">
+        </label>
+
+        <button type="submit">Enviar para curadoria</button>
+      </form>
+
+      <!-- Contato -->
+      <h2 id="contato">Contato</h2>
+      <ul>
+        <li>E-mail: <a href="mailto:contato@comunica-cultura-viva.org">contato@comunica-cultura-viva.org</a></li>
+        <li>Rede: <a href="home.html">AGETACO</a> · <a href="home.html">Raízes do Cerrado</a> · <a href="home.html">Rede Cultura Viva</a></li>
+        <li>Fontes e feeds: <a href="fontes.html">página de Fontes</a></li>
+      </ul>
+
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="contador">
+      <div>
+        <h2>Sobre</h2>
+        <ul class="rodape-lista">
+          <li><a href="participar.html#conteudo">O que é</a></li>
+          <li><a href="participar.html#republicar">Como republicar</a></li>
+          <li><a href="participar.html#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Fontes</h2>
+        <ul class="rodape-lista">
+          <li><a href="fontes.html">MinC · gov.br</a></li>
+          <li><a href="fontes.html">MMA · Turismo</a></li>
+          <li><a href="fontes.html">SAV/FSA · ANCINE</a></li>
+          <li><a href="fontes.html">Cultura Viva</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Categorias</h2>
+        <ul class="rodape-lista">
+          <li><a href="secao.html?cat=cultura-viva/pontos">Pontos de Cultura</a></li>
+          <li><a href="secao.html?cat=editais">Editais</a></li>
+          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
+          <li><a href="secao.html?cat=centro-oeste">Centro-Oeste</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Rede</h2>
+        <ul class="rodape-lista">
+          <li><a href="#">AGETACO</a></li>
+          <li><a href="#">Raízes do Cerrado</a></li>
+          <li><a href="#">Rede Cultura Viva</a></li>
+          <li><a href="#">Facebook · Instagram · X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="contador">
+        <p style="margin:0">
+          © 2026 Comunica Cultura Viva · Central de comunicação e curadoria da Rede Cultura Viva.
+          Republicação com crédito e link para a original.
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
