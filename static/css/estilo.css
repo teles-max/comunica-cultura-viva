@@ -18,8 +18,8 @@
 
 .card {
   transition:
-    opacity 250ms ease,
-    transform 250ms ease,
+    opacity 0.4s,
+    transform 0.4s,
     box-shadow 250ms ease;
   transition-delay: var(--atraso, 0ms); /* atraso escalonado, setado pela JS */
 }

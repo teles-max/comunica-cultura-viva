@@ -110,6 +110,7 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--cor-carta); border: 1px solid var(--cor-linha);
   border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra);
   display: grid; grid-template-columns: 130px 1fr;
+  transition: opacity 0.4s, transform 0.4s;
 }
 .card > figure { margin: 0; background: #eee; }
 .corpo { padding: .9rem 1rem; }
