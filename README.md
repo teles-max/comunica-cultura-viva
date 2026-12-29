@@ -47,10 +47,6 @@ Isso protege a autoria original e mantém o portal como uma **curadoria**, não 
 - **Distribuição** em redes sociais;
 - **API REST** para futuras integrações.
 
-> **Por que não Jekyll neste projeto?** Jekyll é estático (uma "fotografia" no momento do build):
-> ele não monitora fontes nem mantém uma fila de aprovação em tempo real. O Jekyll serve bem ao
-> **site institucional da AGETACO**; o Comunica Cultura Viva precisa de dinâmica — por isso WordPress.
-
 ---
 
 ## Documentos
