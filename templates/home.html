@@ -7,6 +7,7 @@
   <meta name="description"
     content="Curadoria de notícias, editais e políticas culturais da Rede Cultura Viva. Republicação com crédito e link para a original.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../static/css/regiao.css">
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -69,48 +70,67 @@
 
   <main id="conteudo">
 
-    <!-- ZONA 2: DESTAQUE (1 item · prioridade Goiás/Centro-Oeste) -->
-    <section class="destaque" aria-label="Destaque da curadoria">
+    <!-- ZONA 1: FAIXA DE REGIÕES (filtro por região · 5 botões com contagem) -->
+    <section class="regioes" aria-label="Filtrar por região do Brasil">
       <div class="contador">
-        <article class="destaque-artigo">
-          <div>
-            <span class="destaque-tag">Destaque · Centro-Oeste</span>
-            <h1><a href="item.html">Encontro das Teias reúne Pontos e Pontões do Cerrado em Goiânia</a></h1>
-            <p class="destaque-resumo">
-              Representantes de mais de 40 Pontos de Cultura debatem financiamento,
-              formação e articulação da Rede Cultura Viva no Centro-Oeste.
+        <p class="regioes-titulo">Escolha uma região · filtre também por estado abaixo</p>
+        <div class="faixa" id="faixa-regioes" role="group"
+             aria-label="Regiões do Brasil — selecionar para filtrar">
+          <noscript>
+            <p class="regioes-aviso">
+              Ative o JavaScript para filtrar por região e estado.
             </p>
-            <div class="credito">
-              <span>Curado por <strong>Comunica Cultura Viva</strong></span>
-              <span>Fonte: <a href="#">Cultura Viva</a></span>
-              <span><time datetime="2026-12-20">20/12/2026</time></span>
-              <a href="#">Leia na original →</a>
-            </div>
-          </div>
-          <figure>
-            <img src="https://picsum.photos/seed/encontro-teias/640/400"
-                 alt="Encontro das Teias de Cultura Viva no Cerrado" loading="lazy">
-          </figure>
-        </article>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA 2: DESTAQUES EM RODÍZIO (1 item por região) -->
+    <section class="destaques-regionais" aria-label="Destaques regionais">
+      <div class="contador">
+        <h2 class="secao-titulo">Destaques por região</h2>
+        <p class="regioes-aviso">
+          Um destaque por região, em rodízio automático (pausa ao passar o
+          mouse ou focar; desligado quando você prefere "menos movimento").
+        </p>
+        <div class="rodizio" id="rodizio" aria-live="off">
+          <noscript>
+            <p class="vazio">Ative o JavaScript para ver os destaques regionais.</p>
+          </noscript>
+        </div>
       </div>
     </section>
 
     <!-- ZONA 3: ÚLTIMAS CURADAS (esquerda) + LATERAL (direita) -->
     <div class="grade">
       <section aria-label="Últimas curadas">
-        <h2 class="secao-titulo">Últimas curadas</h2>
-        <ul class="lista">
+        <div class="grade-topo">
+          <h2 class="secao-titulo">Últimas curadas</h2>
+          <form class="filtragem-estado" aria-label="Filtrar por estado" onsubmit="return false;">
+            <label for="estado">Estado
+              <select id="estado" name="estado">
+                <option value="">Todos os estados</option>
+              </select>
+            </label>
+          </form>
+        </div>
+        <p id="contador-itens" class="contador-itens" aria-live="polite"></p>
+        <ul class="lista" id="lista-curadas">
+          <!-- Fallback sem JS: com JS, é substituído pelos itens de noticias.json -->
 
           <li>
-            <article class="card">
+            <article class="card" style="--cor-regiao:#b5462b" data-regiao="Centro-Oeste" data-estado="GO">
               <figure><img src="https://picsum.photos/seed/edital-minc/260/260" alt="" loading="lazy"></figure>
               <div class="corpo">
+                <div class="linha-etiqueta">
+                  <span class="etiqueta-regiao" title="Centro-Oeste · Goiás">Centro-Oeste · GO</span>
+                  <span class="chip">Editais e oportunidades</span>
+                </div>
                 <h3><a href="item.html">MinC abre edital para Pontos de Cultura: prazo 15/01</a></h3>
                 <p class="resumo">Chamada pública destina recursos a projetos culturais em toda a rede.
                   Inscrições pela plataforma oficial do ministério.</p>
                 <div class="metadados">
                   <span class="fonte">Fonte: MinC</span>
-                  <span class="chip">Editais e oportunidades</span>
                   <span class="prazo">Prazo: 15/01/2026</span>
                   <span><time datetime="2026-12-22">22/12/2026</time></span>
                   <a href="item.html">Leia na original →</a>
@@ -120,15 +140,18 @@
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" style="--cor-regiao:#0f4c66" data-regiao="Sudeste" data-estado="SP">
               <figure><img src="https://picsum.photos/seed/ancine/260/260" alt="" loading="lazy"></figure>
               <div class="corpo">
+                <div class="linha-etiqueta">
+                  <span class="etiqueta-regiao" title="Sudeste · São Paulo">Sudeste · SP</span>
+                  <span class="chip">Audiovisual</span>
+                </div>
                 <h3><a href="item.html">ANCINE divulga apoio a produção audiovisual independente</a></h3>
                 <p class="resumo">Nova linha de fomento prioriza curtas e longas com
                   temática regional e de comunidades tradicionais.</p>
                 <div class="metadados">
                   <span class="fonte">Fonte: ANCINE</span>
-                  <span class="chip">Audiovisual</span>
                   <span><time datetime="2026-12-21">21/12/2026</time></span>
                   <a href="item.html">Leia na original →</a>
                 </div>
@@ -137,15 +160,18 @@
           </li>
 
           <li>
-            <article class="card">
+            <article class="card" style="--cor-regiao:#b5462b" data-regiao="Centro-Oeste" data-estado="MS">
               <figure><img src="https://picsum.photos/seed/mma/260/260" alt="" loading="lazy"></figure>
               <div class="corpo">
+                <div class="linha-etiqueta">
+                  <span class="etiqueta-regiao" title="Centro-Oeste · Mato Grosso do Sul">Centro-Oeste · MS</span>
+                  <span class="chip">Meio ambiente</span>
+                </div>
                 <h3><a href="item.html">MMA lança política de cultura e biodiversidade no Cerrado</a></h3>
                 <p class="resumo">Documento une ações ambientais a saberes culturais
                   dos povos do bioma, com participação de comunidades.</p>
                 <div class="metadados">
                   <span class="fonte">Fonte: MMA</span>
-                  <span class="chip">Meio ambiente</span>
                   <span><time datetime="2026-12-19">19/12/2026</time></span>
                   <a href="item.html">Leia na original →</a>
                 </div>
@@ -300,5 +326,7 @@
       </div>
     </div>
   </footer>
+
+  <script src="../static/js/regiao.js" defer></script>
 </body>
 </html>

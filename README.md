@@ -72,5 +72,6 @@ Isso protege a autoria original e mantém o portal como uma **curadoria**, não 
 - [Ministério da Cultura (MinC)](https://www.gov.br/cultura)
 
 ## Histórico
+- 2026-12-29 — Cada notícia passa a ter `regiao`/`estado` (`static/noticias.json`, 15 itens nas 5 regiões). A home ganhou **faixa de 5 regiões** (cor própria + contagem), **etiqueta "Região · UF"** em cada card, **destaques em rodízio** (1 por região) e **filtro por região e estado** — sem bibliotecas e respeitando `prefers-reduced-motion` (`regiao.js`, `regiao.css`).
 - 2026-12-28 — Adicionada a **arquitetura de informação do site** (`06-estrutura.md`).
 - 2026-12-27 — Versão inicial da arquitetura e do guia de WordPress.

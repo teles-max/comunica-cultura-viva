@@ -127,6 +127,22 @@ img { max-width: 100%; height: auto; display: block; }
   padding: .1rem .55rem; font-size: .72rem;
 }
 
+/* etiqueta "Região · UF" — anatomia do card (usada em home e em seções).
+   A cor vem de --cor-regiao, definido em cada card; fallback: cor da marca. */
+.linha-etiqueta {
+  display: flex; gap: .5rem; align-items: center; flex-wrap: wrap;
+  margin-bottom: .4rem;
+}
+.etiqueta-regiao {
+  display: inline-block;
+  background: var(--cor-regiao, var(--cor-destaque));
+  color: #fff;
+  font-size: .7rem; font-weight: 700; letter-spacing: .03em;
+  text-transform: uppercase;
+  padding: .15rem .5rem; border-radius: 4px;
+  white-space: nowrap;
+}
+
 /* prazo dos editais (destaque) */
 .prazo { color: var(--cor-destaque); font-weight: 700; }
 

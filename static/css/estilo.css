@@ -1,0 +1,77 @@
+/* static/css/estilo.css
+   Animações dos cards de notícia (templates/home.html).
+   - entrada ao rolar: fade + subida de 20px, com atraso escalonado de 60ms
+   - hover: elevação de 4px, sombra suave e zoom de 3% na imagem
+   - seta de "Leia na original" 4px à direita no hover
+   - apenas transform + opacity, transições de 250ms
+   - desligado por prefers-reduced-motion
+   - conteúdo dos cards NÃO é alterado (só classes/estados de animação)
+   Carrega DEPOIS de style.css, para estender o .card. */
+
+/* --- 1) Entrada ao rolar (fade + subida de 20px) ---
+   O estado "oculto" só existe quando a JS marca <html class="animacao-ligada">,
+   então, sem JS, os cards permanecem visíveis (progressive enhancement). */
+.animacao-ligada .card {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.card {
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+  transition-delay: var(--atraso, 0ms); /* atraso escalonado, setado pela JS */
+}
+
+.card.is-animado {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- 2) Hover: elevação 4px + sombra suave + zoom 3% na imagem --- */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); /* sombra suave */
+}
+
+.card figure {
+  overflow: hidden; /* mantém o zoom dentro do quadro da imagem */
+}
+.card figure img {
+  transition: transform 250ms ease;
+}
+.card:hover figure img {
+  transform: scale(1.03); /* zoom de 3% */
+}
+
+/* --- 3) Seta de "Leia na original": 4px à direita no hover do card ---
+   A seta "→" vive dentro do link .metadados a; movo o link inteiro
+   (não altero o conteúdo do card). display:inline-block permite o transform. */
+.card .metadados a {
+  display: inline-block;
+  transition: transform 250ms ease;
+}
+.card:hover .metadados a {
+  transform: translateX(4px);
+}
+
+/* --- 5) prefers-reduced-motion: desliga TUDO (entrada e hover) --- */
+@media (prefers-reduced-motion: reduce) {
+  .animacao-ligada .card,
+  .card,
+  .card.is-animado {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card figure img,
+  .card .metadados a {
+    transition: none;
+  }
+  .card:hover,
+  .card:hover figure img,
+  .card:hover .metadados a {
+    transform: none;
+  }
+}

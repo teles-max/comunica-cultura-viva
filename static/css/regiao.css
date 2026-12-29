@@ -1,0 +1,126 @@
+/* static/css/regiao.css
+   Faixa de regiões, destaques em rodízio (1 item por região), etiqueta
+   "Região · UF" em cada card e filtro por região/estado.
+   Estende style.css + estilo.css (carrega DEPOIS, para sobrecarregar .card).
+   - Sem bibliotecas externas.
+   - As cores das regiões são fixas e têm contraste >= 4,5:1 com texto branco
+     (Norte #136d3a, Nordeste #a85d0e, Centro-Oeste #b5462b, Sudeste #0f4c66,
+     Sul #5e3a8c) — usadas nos botões, nas etiquetas e na faixa dos destaques.
+   - Respeita prefers-reduced-motion: sem transições e sem rodízio automático. */
+
+/* ---- 1) Faixa de regiões (botões com nome, cor própria e contagem) ---- */
+.regioes {
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-linha);
+}
+.regioes-titulo {
+  font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--cor-suave); margin: 1.25rem 0 .6rem;
+}
+.faixa {
+  display: flex; flex-wrap: wrap; gap: .6rem; align-items: stretch;
+}
+.regiao-btn {
+  /* fundo = cor própria da região; texto branco (contraste >= 4,5:1) */
+  background: var(--cor-regiao, var(--cor-destaque));
+  color: #fff;
+  border: 0; border-radius: 999px;
+  padding: .55rem .95rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: inherit; font-size: .9rem;
+  box-shadow: var(--sombra);
+  transition: transform 160ms ease, box-shadow 160ms ease, outline-color 160ms ease;
+}
+.regiao-btn:hover { transform: translateY(-2px); }
+.regiao-btn:focus-visible {
+  outline: 3px solid var(--cor-texto); outline-offset: 2px;
+}
+.regiao-btn.is-ativa {
+  outline: 3px solid var(--cor-texto); outline-offset: 2px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+}
+.regiao-nome { font-weight: 700; }
+.regiao-conta {
+  /* pílula com a contagem de itens da região */
+  font-size: .72rem; font-weight: 700; line-height: 1;
+  background: rgba(255, 255, 255, .22);
+  border: 1px solid rgba(255, 255, 255, .55);
+  color: #fff; border-radius: 999px;
+  padding: .12rem .4rem; min-width: 1.5rem; text-align: center;
+}
+.regiao-todas { background: var(--cor-destaque); }
+
+/* ---- 2) Etiqueta "Região · UF" ----
+   As regras .linha-etiqueta / .etiqueta-regiao estão no style.css
+   (anatomia do card, compartilhada com as seções). */
+
+/* ---- 3) Filtro por estado (select ao lado do título "Últimas curadas") ---- */
+.grade-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: .25rem;
+}
+.filtragem-estado { display: flex; align-items: center; gap: .5rem; }
+.filtragem-estado label { font-size: .82rem; color: var(--cor-suave); }
+.filtragem-estado select {
+  padding: .35rem .5rem; border: 1px solid var(--cor-linha);
+  border-radius: 6px; font: inherit; background: var(--cor-carta);
+}
+.contador-itens {
+  font-size: .8rem; color: var(--cor-suave); margin: .25rem 0 .75rem;
+}
+.vazio {
+  grid-column: 1 / -1; text-align: center; padding: 1.5rem;
+  color: var(--cor-suave); font-size: .9rem;
+}
+.limpar-filtro {
+  font: inherit; font-size: .85rem; color: var(--cor-link);
+  background: none; border: 0; cursor: pointer; text-decoration: underline;
+  padding: 0;
+}
+
+/* ---- 4) Destaques em rodízio (1 item por região) ---- */
+.rodizio {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+}
+.card-rodizio {
+  position: relative;
+  /* layout vertical (imagem em cima) para caber na faixa de 5 colunas */
+  grid-template-columns: 1fr;
+  opacity: .5; transform: scale(.96);
+  transition: opacity 250ms ease, transform 250ms ease, box-shadow 250ms ease;
+}
+.card-rodizio > figure { height: 130px; }
+.card-rodizio > figure > img {
+  width: 100%; height: 130px; object-fit: cover;
+}
+.card-rodizio.is-ativa {
+  opacity: 1; transform: scale(1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+  z-index: 1;
+}
+/* faixa de cor da região no topo da imagem do destaque */
+.cor-regiao {
+  position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: var(--cor-regiao, var(--cor-destaque));
+}
+.regioes-aviso { font-size: .85rem; color: var(--cor-suave); margin: .5rem 0 1rem; }
+
+/* ---- 5) Responsivo ---- */
+@media (max-width: 820px) {
+  .rodizio { grid-template-columns: 1fr; }
+  /* no mobile, sem "spotlight": todos os destaques visíveis e iguais */
+  .card-rodizio { opacity: 1; transform: none; }
+  .card-rodizio.is-ativa { box-shadow: var(--sombra); }
+}
+
+/* ---- 6) prefers-reduced-motion: sem transições e sem rodízio visual ---- */
+@media (prefers-reduced-motion: reduce) {
+  .regiao-btn,
+  .card-rodizio { transition: none; }
+  .regiao-btn:hover { transform: none; }
+  /* todos os destaques ficam visíveis e estáticos */
+  .card-rodizio,
+  .card-rodizio.is-ativa {
+    opacity: 1; transform: none;
+  }
+}
