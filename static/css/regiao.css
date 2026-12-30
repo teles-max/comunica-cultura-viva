@@ -86,7 +86,7 @@
   position: relative;
   /* layout vertical (imagem em cima) para caber na faixa de 5 colunas */
   grid-template-columns: 1fr;
-  opacity: .5; transform: scale(.96);
+  opacity: .85; transform: scale(.96);
   transition: opacity 250ms ease, transform 250ms ease, box-shadow 250ms ease;
 }
 .card-rodizio > figure { height: 130px; }
@@ -127,7 +127,7 @@
 
 /* Últimas Notícias: mostra ~3 itens e rola o restante */
 #lista-curadas {
-  max-height: 700px;
+  max-height: 340px;
   overflow-y: auto;
   padding-right: .5rem;
   scrollbar-gutter: stable;
