@@ -339,3 +339,42 @@ img { max-width: 100%; height: auto; display: block; }
 .logo-participe .logo-img{display:block;width:auto;height:90px;object-fit:contain}
 .participe-seta{background:none;padding:0}
 @media (max-width:640px){.logo-participe .logo-img{height:64px}}
+
+/* Comunica em texto grande + logo Cultura Viva menor */
+.marca-texto{display:inline-flex;align-items:center;gap:.7rem}
+.marca-comunica{font-size:2.4rem;font-weight:800;line-height:1;letter-spacing:-.02em;color:#1a1a1a}
+.logo-participe .logo-img{height:44px}
+@media (max-width:640px){.marca-comunica{font-size:1.6rem}.logo-participe .logo-img{height:32px}}
+
+/* Logo sem texto ao lado */
+.logo-participe .logo-img{height:90px}
+@media (max-width:640px){.logo-participe .logo-img{height:64px}}
+
+/* Menu no topo, logo "Comunica Cultura Viva" + Participe abaixo */
+.cabecalho-dentro{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.cabecalho-dentro > nav{order:1;flex:1 1 auto}
+.cabecalho-dentro > .busca{order:2;flex:0 0 auto}
+.cabecalho-dentro > .logo-participe{order:3;flex:0 0 100%;width:100%;align-items:flex-start}
+.cabecalho-dentro > .logo-participe .logo-img{height:90px}
+@media (max-width:640px){.cabecalho-dentro > .logo-participe .logo-img{height:64px}}
+
+/* Marca em texto: Comunica grande, na frente */
+.logo-participe .marca-texto{display:flex;flex-direction:column;line-height:1;position:relative;z-index:2}
+.logo-participe .marca-comunica{display:block;font-size:3.2rem;font-weight:800;color:#222;letter-spacing:-.02em}
+.logo-participe .marca-cv{display:block;font-size:1.3rem;font-weight:700;color:#d32f2f;margin-top:.15rem}
+@media (max-width:640px){.logo-participe .marca-comunica{font-size:2.2rem}.logo-participe .marca-cv{font-size:1rem}}
+
+/* Menu ao lado da logo, alinhado embaixo */
+.cabecalho-dentro{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:1rem 2.5rem}
+.cabecalho-dentro > .logo-participe{order:1;flex:0 0 auto;width:fit-content;align-items:flex-start}
+.cabecalho-dentro > nav{order:2;flex:1 1 auto;align-self:flex-end;padding-bottom:.6rem}
+.cabecalho-dentro > .busca{order:3;flex:0 0 auto;align-self:flex-end;padding-bottom:.4rem}
+
+@media (max-width:900px){
+  .cabecalho-dentro{flex-wrap:wrap;align-items:flex-start}
+  .cabecalho-dentro > .logo-participe{flex:0 0 100%}
+  .cabecalho-dentro > nav{flex:1 1 100%;align-self:stretch;padding-bottom:0}
+}
+
+/* Menu 1 cm mais para baixo */
+.cabecalho-dentro > nav{position:relative;top:8mm}

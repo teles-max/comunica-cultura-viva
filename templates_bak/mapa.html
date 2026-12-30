@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa — Comunica Cultura Viva</title>
+  <link rel="icon" type="image/png" href="../imagens/logo.png">
+  <meta name="description"
+    content="Curadoria de notícias, editais e políticas culturais da Rede Cultura Viva. Republicação com crédito e link para a original.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../static/css/regiao.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ZONA 1: CABEÇALHO (logo · menu · busca) -->
+  <header class="cabecalho">
+    <div class="cabecalho-dentro">
+      <div class="logo-participe"><a class="logo" href="participar.html" title="Clique para participar"><span class="marca-texto"><span class="marca-comunica">Comunica</span><span class="marca-cv">Cultura Viva</span></span>
+      </a><a class="participe-seta" href="participar.html"><span class="seta" aria-hidden="true">↑</span> Participe</a></div>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="home.html">Início</a></li>
+          <li>
+            <a href="#cultura-viva" aria-haspopup="true">Cultura Viva ▾</a>
+            <ul class="submenu" aria-label="Cultura Viva">
+              <li><a href="secao.html?cat=cultura-viva/pontos">Pontos de Cultura</a></li>
+              <li><a href="secao.html?cat=cultura-viva/pontoes">Pontões de Cultura</a></li>
+              <li><a href="secao.html?cat=cultura-viva/teias">Teias / Encontros</a></li>
+            </ul>
+          </li>
+          <li><a href="editais.html">Editais</a></li>
+          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
+          <li>
+            <a href="#programas" aria-haspopup="true">Programas e Agentes ▾</a>
+            <ul class="submenu" aria-label="Programas e Agentes">
+              <li><a href="mapa-cultura.html">Mapa da Cultura</a></li>
+              <li><a href="fac.html">FAC — Fundo de Apoio à Cultura</a></li>
+              <li><a href="pnab.html">PNAB — Pol. Nacional Aldir Blanc</a></li>
+              <li><a href="leis-incentivo.html">Leis de Incentivo (Federal e Estadual)</a></li>
+              <li><a href="ibercultura-viva.html">IberCultura Viva</a></li>
+              <li><a href="agentes-territoriais.html">Agentes Territoriais</a></li>
+              <li><a href="agentes-cultura-viva.html">Agentes Cultura Viva</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#mais" aria-haspopup="true">Mais ▾</a>
+            <ul class="submenu" aria-label="Mais categorias">
+              <li><a href="secao.html?cat=politicas">Políticas culturais</a></li>
+              <li><a href="secao.html?cat=meio-ambiente">Meio ambiente</a></li>
+              <li><a href="secao.html?cat=turismo">Turismo e cultura</a></li>
+              <li><a href="secao.html?cat=cultura-digital">Cultura Digital</a></li>
+              <li><a href="secao.html?cat=centro-oeste">Goiás e Centro-Oeste</a></li>
+            </ul>
+          </li>
+          <li><a href="fontes.html">Fontes</a></li>
+        </ul>
+      </nav>
+
+      <form class="busca" action="secao.html" method="get" role="search">
+        <label for="q" style="display:none">Buscar</label>
+        <input id="q" name="q" type="search" placeholder="Buscar (termo, fonte, data)">
+      </form>
+    </div>
+  </header>
+  <main id="conteudo" style="max-width:1000px;margin:2rem auto;padding:0 1rem">
+    <h1>Mapa dos territórios</h1>
+    <p>Pontos, pontões, coletivos e territórios que enviam matérias à Rede.</p>
+    <div id="mapa" style="height:520px;border-radius:12px"></div>
+  </main>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const mapa = L.map('mapa').setView([-14.2, -51.9], 4);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(mapa);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    fetch('../static/data/pontos.json').then(r => r.json()).then(lista => {
+      lista.forEach(p => {
+        L.marker([p.lat, p.lng]).addTo(mapa).bindPopup(
+          '<strong>' + esc(p.nome) + '</strong><br>' + esc(p.tipo) + ' · ' + esc(p.cidade) +
+          (p.link ? '<br><a href="' + esc(p.link) + '" target="_blank" rel="noopener">Ver matéria</a>' : '')
+        );
+      });
+    });
+  </script>
+<footer class="rodape">
+    <div class="rodape-topo">
+      <img class="logo-branca" src="../static/img/Logo_CulturaViva_Horizontal_Branca.png"
+           alt="Comunica Cultura Viva"
+           onerror="this.onerror=null;this.src='../static/img/_placeholder-branco.svg';">
+    </div>
+    <div class="contador">
+      <div>
+        <h2>Sobre</h2>
+        <ul class="rodape-lista">
+          <li><a href="o-que-e.html">O que é</a></li>
+          <li><a href="participar.html">Como republicar</a></li>
+          <li><a href="participar.html">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Fontes</h2>
+        <ul class="rodape-lista">
+          <li><a href="fontes.html">MinC · gov.br</a></li>
+          <li><a href="fontes.html">MMA · Turismo</a></li>
+          <li><a href="fontes.html">SAV/FSA · ANCINE</a></li>
+          <li><a href="fontes.html">Cultura Viva</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Categorias</h2>
+        <ul class="rodape-lista">
+          <li><a href="secao.html?cat=cultura-viva/pontos">Pontos de Cultura</a></li>
+          <li><a href="secao.html?cat=editais">Editais</a></li>
+          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
+          <li><a href="secao.html?cat=centro-oeste">Centro-Oeste</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Rede</h2>
+        <ul class="rodape-lista">
+          <li><a href="#">AGETACO</a></li>
+          <li><a href="#">Raízes do Cerrado</a></li>
+          <li><a href="#">Rede Cultura Viva</a></li>
+          <li><a href="#">Facebook · Instagram · X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="contador">
+        <p style="margin:0">
+          © 2026 Comunica Cultura Viva · Central de comunicação e curadoria da Rede Cultura Viva.
+          Republicação com crédito e link para a original.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/regiao.js" defer></script>
+  <script src="../static/js/animacoes.js" defer></script>
+</body>
+</html>
