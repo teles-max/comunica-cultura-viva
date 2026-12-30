@@ -31,7 +31,6 @@
             </ul>
           </li>
           <li><a href="editais.html">Editais</a></li>
-          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
           <li>
             <a href="#programas" aria-haspopup="true">Programas e Agentes ▾</a>
             <ul class="submenu" aria-label="Programas e Agentes">
@@ -54,7 +53,6 @@
               <li><a href="secao.html?cat=centro-oeste">Goiás e Centro-Oeste</a></li>
             </ul>
           </li>
-          <li><a href="fontes.html">Fontes</a></li>
         </ul>
       </nav>
 
@@ -300,7 +298,6 @@
         <ul class="rodape-lista">
           <li><a href="secao.html?cat=cultura-viva/pontos">Pontos de Cultura</a></li>
           <li><a href="secao.html?cat=editais">Editais</a></li>
-          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
           <li><a href="secao.html?cat=centro-oeste">Centro-Oeste</a></li>
         </ul>
       </div>
