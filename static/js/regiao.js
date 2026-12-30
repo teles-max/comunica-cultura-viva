@@ -23,7 +23,8 @@
     { nome: "Nordeste",     cor: "#a85d0e" }, // âmbar (Nordeste)
     { nome: "Centro-Oeste", cor: "#b5462b" }, // terracota (marca / prioridade)
     { nome: "Sudeste",      cor: "#0f4c66" }, // azul (Sudeste)
-    { nome: "Sul",          cor: "#5e3a8c" }  // roxo (Sul)
+    { nome: "Sul",          cor: "#5e3a8c" },
+    { nome: "Nacional", cor: "#4a453d" }
   ];
   var COR_REGIAO = {};
   REGIOES.forEach(function (r) { COR_REGIAO[r.nome] = r.cor; });
