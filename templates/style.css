@@ -317,3 +317,25 @@ img { max-width: 100%; height: auto; display: block; }
   .form .linha { grid-template-columns: 1fr; }
   .menu { display: none; }            /* no mobile, use a busca/hambúrguer */
 }
+
+/* Logo como botão para Participar */
+.logo-participe{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.logo-participe .logo-img{height:64px;width:auto;max-width:100%}
+.participe-seta{font-weight:700;color:#d6001c;text-decoration:none;font-size:1rem;display:inline-flex;align-items:center;gap:.3rem}
+.participe-seta .seta{display:inline-block;animation:sobe 1.2s ease-in-out infinite}
+.participe-seta:hover{text-decoration:underline}
+@keyframes sobe{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.participe-seta .seta{animation:none}}
+@media (max-width:640px){.logo-participe .logo-img{height:48px}}
+
+/* Logo maior */
+.logo-participe .logo-img{height:110px;width:auto;max-width:100%}
+.participe-seta{font-size:1.15rem}
+@media (max-width:640px){.logo-participe .logo-img{height:72px}}
+
+/* Caixa do Comunica Cultura Viva ajustada ao conteúdo */
+.logo-participe{width:fit-content;flex:0 0 auto;background:none;padding:0;margin:0}
+.logo-participe .logo{display:inline-block;width:auto;background:none;padding:0;margin:0}
+.logo-participe .logo-img{display:block;width:auto;height:90px;object-fit:contain}
+.participe-seta{background:none;padding:0}
+@media (max-width:640px){.logo-participe .logo-img{height:64px}}
