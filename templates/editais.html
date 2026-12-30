@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editais e oportunidades — Comunica Cultura Viva</title>
+  <meta name="description"
+    content="Editais e oportunidades culturais organizados por data-limite. Curadoria da Rede Cultura Viva com link para a fonte oficial.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO (repetido em todos os templates; no WordPress vira get_header()) -->
+  <header class="cabecalho">
+    <div class="cabecalho-dentro">
+      <a class="logo" href="home.html">
+        <img class="logo-img" src="../static/img/Logo_CulturaViva_Horizontal_Colorida.png"
+             alt="Comunica Cultura Viva — em rede"
+             onerror="this.onerror=null;this.src='../static/img/_placeholder-cor.svg';">
+      </a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="home.html">Início</a></li>
+          <li>
+            <a href="#cultura-viva" aria-haspopup="true">Cultura Viva ▾</a>
+            <ul class="submenu" aria-label="Cultura Viva">
+              <li><a href="secao.html?cat=cultura-viva/pontos">Pontos de Cultura</a></li>
+              <li><a href="secao.html?cat=cultura-viva/pontoes">Pontões de Cultura</a></li>
+              <li><a href="secao.html?cat=cultura-viva/teias">Teias / Encontros</a></li>
+            </ul>
+          </li>
+          <li><a href="editais.html" aria-current="page">Editais</a></li>
+          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
+          <li>
+            <a href="#programas" aria-haspopup="true">Programas e Agentes ▾</a>
+            <ul class="submenu" aria-label="Programas e Agentes">
+              <li><a href="mapa-cultura.html">Mapa da Cultura</a></li>
+              <li><a href="fac.html">FAC — Fundo de Apoio à Cultura</a></li>
+              <li><a href="pnab.html">PNAB — Pol. Nacional Aldir Blanc</a></li>
+              <li><a href="leis-incentivo.html">Leis de Incentivo (Federal e Estadual)</a></li>
+              <li><a href="ibercultura-viva.html">IberCultura Viva</a></li>
+              <li><a href="agentes-territoriais.html">Agentes Territoriais</a></li>
+              <li><a href="agentes-cultura-viva.html">Agentes Cultura Viva</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#mais" aria-haspopup="true">Mais ▾</a>
+            <ul class="submenu" aria-label="Mais categorias">
+              <li><a href="secao.html?cat=politicas">Políticas culturais</a></li>
+              <li><a href="secao.html?cat=meio-ambiente">Meio ambiente</a></li>
+              <li><a href="secao.html?cat=turismo">Turismo e cultura</a></li>
+              <li><a href="secao.html?cat=cultura-digital">Cultura Digital</a></li>
+              <li><a href="secao.html?cat=centro-oeste">Goiás e Centro-Oeste</a></li>
+            </ul>
+          </li>
+          <li><a href="fontes.html">Fontes</a></li>
+          <li><a href="participar.html">Participar</a></li>
+        </ul>
+      </nav>
+      <form class="busca" action="secao.html" method="get" role="search">
+        <label for="q" style="display:none">Buscar</label>
+        <input id="q" name="q" type="search" placeholder="Buscar (termo, fonte, data)">
+      </form>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- Breadcrumb (pão) -->
+    <nav class="pao" aria-label="Você está em">
+      <a href="home.html">Início</a> › <strong>Editais</strong>
+    </nav>
+
+    <!-- Cabeçalho da seção -->
+    <div class="secao-cab">
+      <h1>Editais e oportunidades</h1>
+      <p>
+        Chamadas públicas e oportunidades culturais, organizadas por
+        data-limite — do mais próximo ao mais distante. Cada cartão liga
+        direto à fonte oficial.
+      </p>
+    </div>
+
+    <div class="contador">
+
+      <!-- Contadores + filtros. JS simples, sem biblioteca (static/js/editais.js):
+           classificam cada cartão pela data de hoje x data-prazo (AAAA-MM-DD).
+           "Abertos agora" = prazo >= hoje (total aberto);
+           "Encerrando em 7 dias" = aberto que fecha em 0..7 dias (subconjunto);
+           "Histórico" = prazo já passou. Sem JS, todos os cartões ficam visíveis. -->
+      <div class="editais-contadores" role="group" aria-label="Contadores de editais">
+        <div class="contador-edital">
+          <span class="contador-edital-num" data-contador="abertos">—</span>
+          <span class="contador-edital-rotulo">Abertos agora</span>
+        </div>
+        <div class="contador-edital">
+          <span class="contador-edital-num" data-contador="encerrando">—</span>
+          <span class="contador-edital-rotulo">Encerrando em 7 dias</span>
+        </div>
+        <div class="contador-edital">
+          <span class="contador-edital-num" data-contador="historico">—</span>
+          <span class="contador-edital-rotulo">Histórico</span>
+        </div>
+      </div>
+
+      <div class="editais-filtros" role="group" aria-label="Filtrar editais">
+        <button type="button" class="filtro-edital" data-filtro="abertos">Abertos</button>
+        <button type="button" class="filtro-edital" data-filtro="encerrando">Encerrando em 7 dias</button>
+        <button type="button" class="filtro-edital is-ativa" data-filtro="todos" aria-pressed="true">Todos</button>
+      </div>
+
+      <!-- Cartões ordenados por prazo. data-prazo (AAAA-MM-DD) alimenta os
+           contadores/filtros. Por enquanto estático, espelhando
+           _data/editais.yml; no Jekyll viria
+           {% for e in site.data.editais | sort: "prazo" %} ... {% endfor %}. -->
+      <ul class="lista" id="lista-editais" style="grid-template-columns:1fr;gap:1.5rem">
+
+        <li>
+          <article class="card edital" data-prazo="2026-01-15">
+            <div class="corpo">
+              <p class="prazo">Prazo: 15/01/2026</p>
+              <h3>Edital MinC · Pontos de Cultura</h3>
+              <div class="metadados">
+                <span class="fonte">Ministério da Cultura (MinC)</span>
+                <span class="chip">Cultura Viva</span>
+              </div>
+              <a class="ver-edital"
+                 href="https://www.gov.br/cultura/pt-br/assuntos/editais"
+                 target="_blank" rel="noopener">Ver edital</a>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="card edital" data-prazo="2026-01-20">
+            <div class="corpo">
+              <p class="prazo">Prazo: 20/01/2026</p>
+              <h3>Turismo · Rotas culturais</h3>
+              <div class="metadados">
+                <span class="fonte">Ministério do Turismo</span>
+                <span class="chip">Turismo e cultura</span>
+              </div>
+              <a class="ver-edital"
+                 href="https://www.gov.br/turismo"
+                 target="_blank" rel="noopener">Ver edital</a>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="card edital" data-prazo="2026-02-05">
+            <div class="corpo">
+              <p class="prazo">Prazo: 05/02/2026</p>
+              <h3>SAV/FSA · Apoio à produção audiovisual</h3>
+              <div class="metadados">
+                <span class="fonte">SAV / FSA · ANCINE</span>
+                <span class="chip">Audiovisual</span>
+              </div>
+              <a class="ver-edital"
+                 href="https://www.gov.br/ancine"
+                 target="_blank" rel="noopener">Ver edital</a>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+
+      <!-- Estado vazio quando o filtro não casa com nenhum edital -->
+      <p class="editais-vazio" id="editais-vazio" hidden>Nenhum edital neste filtro.</p>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <img class="logo-branca" src="../static/img/Logo_CulturaViva_Horizontal_Branca.png"
+           alt="Comunica Cultura Viva"
+           onerror="this.onerror=null;this.src='../static/img/_placeholder-branco.svg';">
+    </div>
+    <div class="contador">
+      <div>
+        <h2>Sobre</h2>
+        <ul class="rodape-lista">
+          <li><a href="participar.html">O que é</a></li>
+          <li><a href="participar.html">Como republicar</a></li>
+          <li><a href="participar.html">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Fontes</h2>
+        <ul class="rodape-lista">
+          <li><a href="fontes.html">MinC · gov.br</a></li>
+          <li><a href="fontes.html">MMA · Turismo</a></li>
+          <li><a href="fontes.html">SAV/FSA · ANCINE</a></li>
+          <li><a href="fontes.html">Cultura Viva</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Categorias</h2>
+        <ul class="rodape-lista">
+          <li><a href="secao.html?cat=cultura-viva/pontos">Pontos de Cultura</a></li>
+          <li><a href="secao.html?cat=editais">Editais</a></li>
+          <li><a href="secao.html?cat=audiovisual">Audiovisual</a></li>
+          <li><a href="secao.html?cat=centro-oeste">Centro-Oeste</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Rede</h2>
+        <ul class="rodape-lista">
+          <li><a href="#">AGETACO</a></li>
+          <li><a href="#">Raízes do Cerrado</a></li>
+          <li><a href="#">Rede Cultura Viva</a></li>
+          <li><a href="#">Facebook · Instagram · X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="contador">
+        <p style="margin:0">
+          © 2026 Comunica Cultura Viva · Central de comunicação e curadoria da Rede Cultura Viva.
+          Republicação com crédito e link para a original.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../static/js/editais.js" defer></script>
+</body>
+</html>

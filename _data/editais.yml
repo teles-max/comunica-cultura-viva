@@ -1,0 +1,27 @@
+# _data/editais.yml
+# Fonte de editais.
+# Por enquanto a página templates/editais.html espelha estes 3 exemplos em
+# HTML/CSS puro (sem build). No futuro Jekyll, viraria um loop:
+#   {% for e in site.data.editais %} … {% endfor %}
+#
+# Campos por edital: titulo, orgao, link, prazo (AAAA-MM-DD), area.
+# A página lista os editais em cartões, ordenados por prazo (mais próximo
+# primeiro). Os "link" abaixo são exemplos oficiais — confirme antes de publicar.
+
+- titulo: "Edital MinC · Pontos de Cultura"
+  orgao: "Ministério da Cultura (MinC)"
+  link: "https://www.gov.br/cultura/pt-br/assuntos/editais"
+  prazo: "2026-01-15"
+  area: "Cultura Viva"
+
+- titulo: "Turismo · Rotas culturais"
+  orgao: "Ministério do Turismo"
+  link: "https://www.gov.br/turismo"
+  prazo: "2026-01-20"
+  area: "Turismo e cultura"
+
+- titulo: "SAV/FSA · Apoio à produção audiovisual"
+  orgao: "SAV / FSA · ANCINE"
+  link: "https://www.gov.br/ancine"
+  prazo: "2026-02-05"
+  area: "Audiovisual"

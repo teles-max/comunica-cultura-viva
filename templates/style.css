@@ -73,6 +73,17 @@ img { max-width: 100%; height: auto; display: block; }
 .menu > li:hover .submenu,
 .menu > li:focus-within .submenu { display: block; }
 .submenu a { display: block; padding: .35rem .5rem; color: var(--cor-texto); font-size: .88rem; }
+
+/* Participar: botão vermelho ao lado do título, com dropdown */
+.participar { position: relative; }
+.participar-btn {
+  display: inline-block; background: var(--cor-destaque); color: #fff;
+  font-weight: 600; padding: .5rem .7rem; border-radius: var(--raio);
+  font-size: .92rem; text-decoration: none;
+}
+.participar:hover .submenu,
+.participar:focus-within .submenu { display: block; }
+
 .busca { margin-left: auto; }
 .busca input {
   padding: .45rem .7rem; border: 1px solid var(--cor-linha);
@@ -192,6 +203,60 @@ img { max-width: 100%; height: auto; display: block; }
 .secao-cab { max-width: var(--largura); margin: 0 auto; padding: 0 1rem 1rem; }
 .secao-cab h1 { margin: 0 0 .3rem; }
 .secao-cab p { color: var(--cor-suave); margin: 0; max-width: 60ch; }
+
+/* ---------- Página de editais ---------- */
+.card.edital { grid-template-columns: 1fr; }
+.ver-edital {
+  display: inline-block; margin-top: .6rem;
+  background: var(--cor-destaque); color: #fff;
+  font-weight: 600; font-size: .9rem;
+  padding: .45rem .9rem; border-radius: var(--raio); text-decoration: none;
+}
+.ver-edital:hover { text-decoration: none; opacity: .9; }
+
+/* Contadores + filtros de editais (static/js/editais.js) */
+.editais-contadores {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  margin: 0 0 .5rem;
+}
+.contador-edital {
+  flex: 1 1 150px;
+  background: var(--cor-carta);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio);
+  padding: .75rem 1rem;
+}
+.contador-edital-num {
+  display: block;
+  font-size: 1.6rem; font-weight: 700; line-height: 1.1;
+  color: var(--cor-destaque);
+}
+.contador-edital-rotulo {
+  display: block;
+  font-size: .78rem; color: var(--cor-suave);
+  text-transform: uppercase; letter-spacing: .03em;
+  margin-top: .15rem;
+}
+.editais-filtros {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin: .25rem 0 1.25rem;
+}
+.filtro-edital {
+  font: inherit; font-size: .88rem;
+  padding: .4rem .8rem; border-radius: 999px;
+  border: 1px solid var(--cor-linha);
+  background: var(--cor-carta); color: var(--cor-texto);
+  cursor: pointer;
+}
+.filtro-edital:hover { text-decoration: none; }
+.filtro-edital.is-ativa {
+  background: var(--cor-destaque); color: #fff;
+  border-color: var(--cor-destaque);
+}
+.editais-vazio {
+  text-align: center; color: var(--cor-suave);
+  font-size: .9rem; padding: 1.5rem 0;
+}
 
 /* ---------- Página de item ---------- */
 .item { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
