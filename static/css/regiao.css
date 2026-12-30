@@ -132,3 +132,6 @@
   padding-right: .5rem;
   scrollbar-gutter: stable;
 }
+
+.col-principal { min-width: 0; }
+.grade > aside { align-self: start; }
