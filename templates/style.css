@@ -449,3 +449,21 @@ footer{background:var(--cv-azul);color:#fff;border-top:6px solid var(--cv-laranj
 .banner-pontos button.ativo{background:#FFAA00;border-color:#FFAA00}
 @media (max-width:700px){.banner{height:300px}.banner-texto h2{font-size:1.3rem}}
 @media (prefers-reduced-motion:reduce){.banner-slide{transition:none}}
+
+/* Rodapé vermelho institucional */
+footer.rodape{background:#9E1C1C;color:#fff;border-top:6px solid var(--cv-laranja)}
+.rodape h2{color:#FFD27A}
+.rodape a{color:#fff;text-decoration:none}
+.rodape a:hover,.rodape a:focus{text-decoration:underline;color:var(--cv-laranja)}
+.rodape-fim{border-top:1px solid rgba(255,255,255,.25)}
+.rodape-topo{padding:1.5rem 0 0}
+.rodape .logo-branca{max-height:56px;width:auto;display:block;margin:0 auto}
+
+/* Rodapé vermelho institucional */
+footer.rodape{background:#9E1C1C;color:#fff;border-top:6px solid var(--cv-laranja)}
+.rodape h2{color:#FFD27A}
+.rodape a{color:#fff;text-decoration:none}
+.rodape a:hover,.rodape a:focus{text-decoration:underline;color:var(--cv-laranja)}
+.rodape-fim{border-top:1px solid rgba(255,255,255,.25)}
+.rodape-topo{padding:1.5rem 0 0}
+.rodape .logo-branca{max-height:56px;width:auto;display:block;margin:0 auto}
