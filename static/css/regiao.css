@@ -124,3 +124,11 @@
     opacity: 1; transform: none;
   }
 }
+
+/* Últimas Notícias: mostra ~3 itens e rola o restante */
+#lista-curadas {
+  max-height: 700px;
+  overflow-y: auto;
+  padding-right: .5rem;
+  scrollbar-gutter: stable;
+}
